@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>媒體文件服務器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-inner">
+      <span class="logo">📁 媒體文件服務器</span>
+      <nav class="view-toggle" id="viewToggle" style="display:none">
+        <button class="toggle-btn active" data-view="grid" title="網格檢視">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="toggle-btn" data-view="list" title="列表檢視">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Breadcrumb ── -->
+  <nav class="breadcrumb" id="breadcrumb">
+    <span class="crumb crumb-root" data-path="">🏠 首頁</span>
+  </nav>
+
+  <!-- ── Main content ── -->
+  <main class="main" id="main">
+    <div class="spinner" id="spinner">
+      <div class="spinner-ring"></div>
+    </div>
+    <div id="content"></div>
+  </main>
+
+  <!-- ── Lightbox (image viewer) ── -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" id="lbClose" aria-label="關閉">✕</button>
+    <button class="lb-arrow lb-prev" id="lbPrev" aria-label="上一張">&#8249;</button>
+    <button class="lb-arrow lb-next" id="lbNext" aria-label="下一張">&#8250;</button>
+    <div class="lb-stage">
+      <img class="lb-img" id="lbImg" alt="" />
+    </div>
+    <div class="lb-caption" id="lbCaption"></div>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+
+  <!-- ── Video modal ── -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true">
+    <div class="vm-overlay" id="vmOverlay"></div>
+    <div class="vm-box">
+      <div class="vm-header">
+        <span class="vm-title" id="vmTitle"></span>
+        <button class="vm-close" id="vmClose" aria-label="關閉">✕</button>
+      </div>
+      <video
+        class="vm-player"
+        id="vmPlayer"
+        controls
+        autoplay
+        playsinline
+        preload="metadata"
+      ></video>
+      <div class="vm-unsupported" id="vmUnsupported" style="display:none">
+        <p>⚠️ 瀏覽器無法直接播放此格式</p>
+        <a id="vmDownload" class="btn-download" download>⬇ 下載影片</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

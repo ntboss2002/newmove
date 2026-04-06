@@ -1,0 +1,23 @@
+{
+  "name": "newmove-fileserver",
+  "version": "1.0.0",
+  "description": "A file server for browsing image galleries and watching videos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test/server.test.js"
+  },
+  "keywords": ["file-server", "gallery", "video", "media"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "mime-types": "^2.1.35"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
